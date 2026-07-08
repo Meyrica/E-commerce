@@ -30,6 +30,9 @@ if not os.path.exists(DATA_PATH):
 def load_data(path):
     df = pd.read_csv(path)
 
+    if len(df) > 200_000:
+        df = df.sample(n=200_000, random_state=42).reset_index(drop=True)
+
     # --- Cleaning ---
     df['order_date'] = pd.to_datetime(df['order_date'])
     df['account_creation_date'] = pd.to_datetime(df['account_creation_date'])
